@@ -1,0 +1,39 @@
+// Renkler
+$primary-navy: #1a3a5c;
+$primary-blue: #2c5f8d;
+$secondary-gray: #6c757d;
+$light-gray: #f8f9fa;
+$dark-gray: #343a40;
+$white: #ffffff;
+$text-color: #333333;
+
+// Tipografi
+$font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+
+// Spacing
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: ($spacer * 0.25),
+  2: ($spacer * 0.5),
+  3: $spacer,
+  4: ($spacer * 1.5),
+  5: ($spacer * 3),
+  6: ($spacer * 4),
+  7: ($spacer * 5),
+  8: ($spacer * 6),
+);
+
+// Border radius
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+
+// Shadows
+$box-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+$box-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+// Transitions
+$transition-base: all 0.3s ease;
