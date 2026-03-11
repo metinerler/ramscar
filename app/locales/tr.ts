@@ -1,0 +1,128 @@
+export default {
+  lang: {
+    tr: 'TR',
+    en: 'EN',
+  },
+  header: {
+    dealer: 'Bayi Ol',
+    b2b: 'B2B Girişi',
+    placeholder: 'Ürün, OEM veya parça adı ara',
+    search: 'Ara',
+    recent: 'Son Aramalar',
+    suggestions: 'Öneriler',
+    nav: {
+      products: 'Ürünlerimiz',
+      services: 'Hizmetler',
+      help: 'Yardım Merkezi',
+      corporate: 'Kurumsal',
+      about: 'Hakkımızda',
+      blog: 'Blog',
+      contact: 'İletişim',
+    },
+    list: 'Listem',
+    suggestionsList: [
+      'hava filtresi',
+      'yağ filtresi',
+      'yakıt filtresi',
+      'kabin filtresi',
+      'oem kodu',
+      'bosch',
+      'mann filter',
+      'bmw filtre',
+    ],
+  },
+  helpLayout: {
+    placeholder: 'Ürün, OEM veya parça adı ara',
+    nav: {
+      products: 'Ürünlerimiz',
+      services: 'Hizmetler',
+      help: 'Yardım Merkezi',
+      corporate: 'Kurumsal',
+    },
+    list: 'Listem',
+  },
+  footer: {
+    badge: 'RAMSCAR B2B ACCESS',
+    titleA: 'B2B paneline',
+    titleB: 'web ve mobilde erişin.',
+    text: 'Sipariş, stok ve OEM süreçlerinizi her cihazda aynı akışla yönetin.',
+    visualKicker: 'B2B Kontrol Paneli',
+    visualChip: 'Canlı',
+    promoMetrics: [
+      { value: '500+', label: 'Stoklu Referans' },
+      { value: 'B2B', label: 'Hızlı Teklif Akışı' },
+      { value: 'Toplu', label: 'Alım Avantajı' },
+    ],
+    families: ['Sipariş', 'Kampanya', 'Stok', 'OEM'],
+    actionWeb: 'Web Erişimi',
+    actionWebCta: 'B2B Panelini Aç',
+    actionMobile: 'Mobil Destek',
+    actionMobileCta: 'Yardım Merkezi',
+    brandDesc: 'Filtre üretiminde toptan tedarik, OEM uyumlu çözümler ve özel marka süreçleri için güvenilir iş ortağınız.',
+    supportKicker: 'Yardım Merkezi',
+    supportTitle: 'Sipariş ve OEM desteğine hızlı ulaşın.',
+    supportText: 'Sık sorulanlar, teknik destek ve yönlendirmeler tek alanda.',
+    supportButton: 'Yardım Merkezi',
+    or: 'veya',
+    columns: [
+      {
+        title: 'Ürün Grupları',
+        links: [
+          { label: 'Tüm Ürünler', to: '/urunler' },
+          { label: 'Hava Filtresi', to: '/urunler?category=Hava%20Filtresi' },
+          { label: 'Yakıt Filtresi', to: '/urunler?category=Yak%C4%B1t%20Filtresi' },
+          { label: 'Kabin Filtresi', to: '/urunler?category=Kabin%20Filtresi' },
+        ],
+      },
+      {
+        title: 'Hizmetler',
+        links: [
+          { label: 'OEM / Özel Üretim', to: '/hizmetler' },
+          { label: 'Toptan Tedarik', to: '/hizmetler' },
+          { label: 'Teknik Danışmanlık', to: '/hizmetler' },
+          { label: 'Numune ve Ürün Geliştirme', to: '/hizmetler' },
+        ],
+      },
+      {
+        title: 'Kurumsal',
+        links: [
+          { label: 'Hakkımızda', to: '/hakkimizda' },
+          { label: 'Bize İş Ortağı Ol', to: '/is-ortagi-ol' },
+          { label: 'Blog', to: '/blog' },
+          { label: 'İletişim', to: '/iletisim' },
+        ],
+      },
+    ],
+    secondaryColumns: [
+      {
+        title: 'Markalar',
+        links: [
+          { label: 'Bosch Karşılıkları', to: '/urunler?q=bosch' },
+          { label: 'Mann Filter', to: '/urunler?q=mann' },
+          { label: 'Mahle Referansları', to: '/urunler?q=mahle' },
+          { label: 'UFI Kodları', to: '/urunler?q=ufi' },
+        ],
+      },
+      {
+        title: 'Popüler Aramalar',
+        links: [
+          { label: 'OEM Kod Arama', to: '/urunler?q=oem' },
+          { label: 'BMW Filtre', to: '/urunler?q=bmw' },
+          { label: 'Mercedes Filtre', to: '/urunler?q=mercedes' },
+          { label: 'Ford Filtre', to: '/urunler?q=ford' },
+        ],
+      },
+      {
+        title: 'Bilgi Merkezi',
+        links: [
+          { label: 'Sık Sorulan Sorular', to: '/yardim' },
+          { label: 'OEM Uyumluluk', to: '/yardim' },
+          { label: 'Sipariş ve Minimum Adet', to: '/yardim' },
+          { label: 'Teknik Destek', to: '/yardim' },
+        ],
+      },
+    ],
+    copyright: 'Tüm hakları saklıdır.',
+    builtBy: 'tarafından geliştirilmiştir.',
+  },
+} as const

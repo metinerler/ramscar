@@ -8,11 +8,20 @@ export class Service {
   @Column()
   title: string;
 
+  @Column({ nullable: true })
+  shortTitle: string;
+
   @Column({ unique: true })
   slug: string;
 
   @Column('text')
   description: string;
+
+  @Column('text', { nullable: true })
+  subtitle: string;
+
+  @Column('simple-json', { nullable: true })
+  features: string[];
 
   @Column({ nullable: true })
   icon: string;
@@ -31,6 +40,9 @@ export class Service {
 
   @Column({ default: true })
   active: boolean;
+
+  @Column({ nullable: true, default: '#c1121f' })
+  accentColor: string;
 
   @CreateDateColumn()
   createdAt: Date;

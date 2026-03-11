@@ -1,0 +1,20 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#F4F5F7"/>
+  <rect x="36" y="36" width="1128" height="828" rx="34" fill="white" stroke="#E2E8F0" stroke-width="8"/>
+  <rect x="104" y="104" width="992" height="692" rx="28" fill="url(#paint0_linear)"/>
+  <circle cx="250" cy="256" r="74" fill="#D71920" fill-opacity="0.14"/>
+  <path d="M272 252C272 284.033 246.033 310 214 310C181.967 310 156 284.033 156 252C156 219.967 181.967 194 214 194C246.033 194 272 219.967 272 252Z" fill="#D71920"/>
+  <path d="M362 620L506 456L620 570L716 486L892 662H362V620Z" fill="white" fill-opacity="0.22"/>
+  <path d="M250 252L596 252" stroke="white" stroke-width="24" stroke-linecap="round"/>
+  <path d="M250 324L716 324" stroke="white" stroke-opacity="0.7" stroke-width="16" stroke-linecap="round"/>
+  <path d="M250 388L664 388" stroke="white" stroke-opacity="0.45" stroke-width="16" stroke-linecap="round"/>
+  <text x="104" y="130" fill="#8B97A7" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="6">RAMSCAR PRODUCT</text>
+  <text x="104" y="820" fill="#1F2937" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="800">NO IMAGE</text>
+  <text x="104" y="866" fill="#6B7280" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600">Placeholder visual for catalog and detail pages</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="104" y1="104" x2="1096" y2="796" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+</svg>

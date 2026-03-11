@@ -19,19 +19,19 @@ export class BlogController {
   }
 
   @Post()
-  // @UseGuards(JwtAuthGuard) // Demo amaçlı geçici olarak kaldırıldı
+  @UseGuards(JwtAuthGuard)
   async create(@Body() blogData: Partial<BlogPost>) {
     return this.blogService.create(blogData);
   }
 
   @Put(':id')
-  // @UseGuards(JwtAuthGuard) // Demo amaçlı geçici olarak kaldırıldı
+  @UseGuards(JwtAuthGuard)
   async update(@Param('id') id: string, @Body() blogData: Partial<BlogPost>) {
     return this.blogService.update(id, blogData);
   }
 
   @Delete(':id')
-  // @UseGuards(JwtAuthGuard) // Demo amaçlı geçici olarak kaldırıldı
+  @UseGuards(JwtAuthGuard)
   async remove(@Param('id') id: string) {
     return this.blogService.remove(id);
   }

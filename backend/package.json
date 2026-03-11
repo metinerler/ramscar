@@ -1,7 +1,7 @@
 {
-  "name": "gefco-backend",
+  "name": "ramscar-backend",
   "version": "1.0.0",
-  "description": "GEFCO Lojistik Backend API - NestJS",
+  "description": "RAMSCAR - RAMS PART FİLTRE OTOMOTİV Backend API - NestJS",
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc",
@@ -13,11 +13,11 @@
   },
   "keywords": [
     "nestjs",
-    "gefco",
+    "ramscar",
     "logistics",
     "api"
   ],
-  "author": "GEFCO Lojistik",
+  "author": "ramscar Lojistik",
   "license": "MIT",
   "dependencies": {
     "@nestjs/common": "^11.1.13",
@@ -27,16 +27,19 @@
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.1.13",
     "@nestjs/typeorm": "^11.0.0",
+    "@types/multer": "^2.1.0",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.3",
+    "multer": "^2.1.1",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pg": "^8.18.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "sqlite3": "^5.1.7",
-    "typeorm": "^0.3.28"
+    "typeorm": "^0.3.28",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.16",

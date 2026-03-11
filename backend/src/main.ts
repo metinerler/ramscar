@@ -8,8 +8,9 @@ async function bootstrap() {
   // CORS ayarları
   app.enableCors({
     origin: [
-      'http://localhost:3000', // Frontend
-      'http://localhost:5173', // Admin Panel
+      'http://localhost:3000',
+      'http://localhost:3001',
+      'http://localhost:5173',
     ],
     credentials: true,
   });
@@ -28,7 +29,7 @@ async function bootstrap() {
   const port = process.env.PORT || 4000;
   await app.listen(port);
   
-  console.log(`\n🚀 GEFCO Backend API çalışıyor: http://localhost:${port}/api`);
+  console.log(`\n🚀 RAMSCAR Backend API çalışıyor: http://localhost:${port}/api`);
   console.log(`📚 Swagger Docs: http://localhost:${port}/api/docs\n`);
 }
 

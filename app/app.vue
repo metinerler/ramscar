@@ -45,6 +45,10 @@ body {
   color: var(--text-color);
   line-height: 1.6;
   background-color: var(--white);
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0, 0, 0, 0.04) 49px, rgba(0, 0, 0, 0.04) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0, 0, 0, 0.04) 49px, rgba(0, 0, 0, 0.04) 50px);
+  background-size: 50px 50px;
   position: relative;
 }
 
@@ -228,7 +232,7 @@ section {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(10, 10, 10, 0.75) 0%, rgba(26, 26, 26, 0.65) 50%, rgba(10, 10, 10, 0.75) 100%);
+  background: linear-gradient(135deg, rgba(180, 180, 180, 0.75) 0%, rgba(26, 26, 26, 0.65) 50%, rgba(10, 10, 10, 0.75) 100%);
   z-index: 1;
 }
 
@@ -480,18 +484,39 @@ section {
 }
 
 .service-card-balance {
+  position: relative;
+  overflow: hidden;
   background: white;
   border: 1px solid #e5e5e5;
-  border-radius: 12px;
+  border-radius: 18px;
   padding: 2rem 1.5rem;
   height: 100%;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
+}
+
+.service-card-balance::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-start, #c1121f) 0%, var(--accent-end, #e63946) 100%);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
 .service-card-balance:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border-color: #ddd;
+  border-color: transparent;
+}
+
+.service-card-balance:hover::before {
+  opacity: 1;
 }
 
 .service-icon-wrapper {
@@ -522,6 +547,11 @@ section {
   color: #666;
   line-height: 1.6;
   margin-bottom: 1rem;
+}
+
+.service-card-link :deep(.btn-custom) {
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 991px) {
@@ -581,7 +611,7 @@ section {
 .expertise-title .title-light {
   display: block;
   font-weight: 300;
-  color: #999;
+  color: #ff3132;
 }
 
 .expertise-description {
@@ -1105,7 +1135,7 @@ textarea.form-control:focus,
 
 .hero-content h1 {
   line-height: 1.2;
-  font-size: 1.75rem !important;
+  font-size: 4.75rem !important;
 }
 
 .hero-content .lead {

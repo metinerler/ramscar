@@ -3,21 +3,29 @@
     :is="tag"
     :href="href"
     :to="to"
-    :class="['btn-custom', `btn-${variant}`, { 'btn-block': block }]"
+    :class="['btn-custom', `rc-btn--${variant}`, `rc-btn--${size}`, { 'btn-block': block }]"
     :type="type"
     @click="$emit('click')"
   >
-    <span v-if="icon === 'arrow'" class="btn-icon">→</span>
-    <span class="btn-text">{{ text }}</span>
+    <i v-if="leftIcon" :class="['btn-glyph', 'btn-glyph-left', leftIcon]"></i>
+    <span class="btn-text">
+      <slot>{{ labelText }}</slot>
+    </span>
+    <i v-if="resolvedRightIcon" :class="['btn-glyph', 'btn-glyph-right', resolvedRightIcon]"></i>
   </component>
 </template>
 
 <script setup lang="ts">
+import { computed, resolveComponent } from 'vue'
+
 interface Props {
-  text: string
+  text?: string
+  label?: string
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'minimal'
   size?: 'sm' | 'md' | 'lg'
   icon?: 'arrow' | 'none'
+  leftIcon?: string
+  rightIcon?: string
   href?: string
   to?: string
   type?: 'button' | 'submit' | 'reset'
@@ -29,13 +37,23 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'md',
   icon: 'none',
   type: 'button',
-  block: false
+  block: false,
+  text: '',
+  label: '',
+  leftIcon: '',
+  rightIcon: '',
 })
 
 const tag = computed(() => {
   if (props.href) return 'a'
-  if (props.to) return 'NuxtLink'
+  if (props.to) return resolveComponent('NuxtLink')
   return 'button'
+})
+
+const labelText = computed(() => props.label || props.text)
+const resolvedRightIcon = computed(() => {
+  if (props.rightIcon) return props.rightIcon
+  return props.icon === 'arrow' ? 'bi bi-arrow-right-short' : ''
 })
 
 defineEmits<{
@@ -48,125 +66,115 @@ defineEmits<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-weight: 500;
+  gap: 0.42rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  background: #ffffff;
+  font-weight: 800;
   text-decoration: none;
-  border: none;
-  border-radius: 20px;
-  transition: all 0.3s ease;
+  line-height: 1;
+  white-space: nowrap;
+  color: #1f2937;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   cursor: pointer;
   font-family: inherit;
 }
 
-/* Sizes */
-.btn-custom {
-  padding: 8px 20px;
-  font-size: 0.9rem;
+.btn-custom.rc-btn--sm {
+  min-height: 42px;
+  padding: 0 0.9rem;
+  font-size: 0.8rem;
 }
 
-.btn-custom.btn-sm {
-  padding: 6px 16px;
-  font-size: 0.85rem;
+.btn-custom.rc-btn--md {
+  font-size: 0.88rem;
 }
 
-.btn-custom.btn-lg {
-  padding: 12px 28px;
-  font-size: 1rem;
+.btn-custom.rc-btn--lg {
+  min-height: 52px;
+  padding: 0 1.2rem;
+  font-size: 0.94rem;
 }
 
-/* Variants */
-/* Primary - Dark button */
-.btn-primary {
-  background: #3d3d3d;
-  color: white;
+.rc-btn--primary {
+  background: #ffffff;
+  border-color: #dce2ea;
+  color: #1f2937;
 }
 
-.btn-primary:hover {
-  background: #1a1a1a;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+.rc-btn--primary:hover {
+  background: #fdf2f4;
+  border-color: #efb7bf;
+  color: #c1121f;
 }
 
-.btn-primary:active {
-  transform: translateY(0);
+.rc-btn--secondary {
+  background: #ffffff;
+  border-color: #dce2ea;
+  color: #1f2937;
 }
 
-/* Secondary - Light gray button (Detayları Gör style) */
-.btn-secondary {
-  background: #f0f0f0;
-  color: #1a1a1a;
+.rc-btn--secondary:hover {
+  background: #fdf2f4;
+  border-color: #efb7bf;
+  color: #c1121f;
 }
 
-.btn-secondary:hover {
-  background: #e0e0e0;
-  color: #000;
-  transform: translateX(3px);
+.rc-btn--ghost {
+  background: #ffffff;
+  border-color: #dce2ea;
+  color: #1f2937;
 }
 
-/* Ghost - Transparent with border */
-.btn-ghost {
+.rc-btn--ghost:hover {
+  background: #fdf2f4;
+  border-color: #efb7bf;
+  color: #c1121f;
+}
+
+.rc-btn--outline {
+  background: #ffffff;
+  color: #1f2937;
+  border-color: #dce2ea;
+}
+
+.rc-btn--outline:hover {
+  background: #fdf2f4;
+  border-color: #efb7bf;
+  color: #c1121f;
+}
+
+.rc-btn--minimal {
   background: transparent;
   color: #1a1a1a;
-  border: 2px solid #1a1a1a;
-}
-
-.btn-ghost:hover {
-  background: #1a1a1a;
-  color: white;
-}
-
-/* Outline - Transparent with light border */
-.btn-outline {
-  background: transparent;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-/* Minimal - Underline style */
-.btn-minimal {
-  background: transparent;
-  color: #1a1a1a;
-  text-decoration: underline;
-  padding: 4px 0;
+  border: none;
+  padding: 0;
   border-radius: 0;
+  min-height: auto;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
-.btn-minimal:hover {
-  color: #666;
+.rc-btn--minimal:hover {
+  color: #c1121f;
 }
 
-/* Block button */
 .btn-block {
   width: 100%;
-}
-
-/* Icon */
-.btn-icon {
-  display: inline-block;
-  font-weight: 600;
-}
-
-/* For secondary buttons with arrow, keep it pointing right */
-.btn-secondary .btn-icon {
-  transform: none;
 }
 
 .btn-text {
   white-space: nowrap;
 }
 
-/* Link styles */
-a.btn-custom {
-  display: inline-flex;
-  text-decoration: none;
+.btn-glyph {
+  font-size: 0.98em;
+  line-height: 1;
 }
 
-a.btn-custom:hover {
-  text-decoration: none;
+.btn-glyph-right {
+  font-size: 1.05em;
 }
 </style>

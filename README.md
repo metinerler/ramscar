@@ -1,6 +1,8 @@
-# Gümrük Müşavirliği Web Sitesi
+# RAMSCAR
 
-Modern ve profesyonel gümrük müşavirliği web sitesi. Nuxt 3, Vue 3, Bootstrap 5 ve Strapi ile geliştirilmiştir.
+**RAMS PART FİLTRE OTOMOTİV SANAYİ VE TİCARET LİMİTED ŞİRKETİ**  
+Hava, yağ, yakıt ve kabin filtresi üretimi ile otomotiv sektörüne toptan tedarik hizmeti.  
+Nuxt 3, Vue 3, Bootstrap 5 ve NestJS ile geliştirilmiştir.
 
 ## 🚀 Teknolojiler
 

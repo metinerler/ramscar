@@ -1,6 +1,7 @@
-# GEFCO LOJİSTİK - Backend API
+# RAMSCAR - Backend API
 
-NestJS ile geliştirilmiş GEFCO Lojistik Backend API'si
+NestJS ile geliştirilmiş RAMSCAR Backend API'si  
+**RAMS PART FİLTRE OTOMOTİV SANAYİ VE TİCARET LİMİTED ŞİRKETİ**
 
 ## Teknolojiler
 
@@ -24,7 +25,7 @@ npm install
 PostgreSQL'de yeni bir veritabanı oluşturun:
 
 ```sql
-CREATE DATABASE gefco_db;
+CREATE DATABASE ramscar_db;
 ```
 
 ### 3. Environment Variables
@@ -36,9 +37,9 @@ DATABASE_HOST=localhost
 DATABASE_PORT=5432
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=postgres
-DATABASE_NAME=gefco_db
+DATABASE_NAME=ramscar_db
 
-JWT_SECRET=gefco-super-secret-key-2026
+JWT_SECRET=ramscar-super-secret-key-2026
 JWT_EXPIRES_IN=7d
 
 PORT=4000
@@ -62,7 +63,7 @@ npm run start:dev
 curl -X POST http://localhost:4000/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "admin@gefco.com",
+    "email": "admin@ramscar.com",
     "password": "admin123",
     "name": "Admin"
   }'
@@ -124,14 +125,14 @@ Korumalı endpoint'lere erişmek için JWT token kullanın:
 # Login
 curl -X POST http://localhost:4000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email": "admin@gefco.com", "password": "admin123"}'
+  -d '{"email": "admin@ramscar.com", "password": "admin123"}'
 
 # Response
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
     "id": "uuid",
-    "email": "admin@gefco.com",
+    "email": "admin@ramscar.com",
     "name": "Admin",
     "role": "admin"
   }

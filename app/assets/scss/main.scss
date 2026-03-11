@@ -50,45 +50,63 @@ p {
 
 // Links
 a {
-  color: $primary-blue;
+  color: $primary-red;
   text-decoration: none;
   transition: $transition-base;
 
   &:hover {
-    color: $primary-navy;
+    color: $primary-red-dark;
   }
 }
 
 // Buttons
 .btn-primary {
-  background-color: $primary-navy;
-  border-color: $primary-navy;
+  background-color: $primary-red;
+  border-color: $primary-red;
   color: $white;
   padding: 0.75rem 2rem;
   font-weight: 500;
   transition: $transition-base;
   border-radius: $border-radius;
 
-  &:hover {
-    background-color: $primary-blue;
-    border-color: $primary-blue;
+  &:hover, &:focus, &:active {
+    background-color: $primary-red-dark !important;
+    border-color: $primary-red-dark !important;
+    color: $white !important;
     transform: translateY(-2px);
-    box-shadow: $box-shadow;
+    box-shadow: 0 4px 14px rgba(193, 18, 31, 0.35);
   }
 }
 
 .btn-outline-primary {
-  border-color: $primary-navy;
-  color: $primary-navy;
+  border-color: $primary-red;
+  color: $primary-red;
   padding: 0.75rem 2rem;
   font-weight: 500;
   transition: $transition-base;
   border-radius: $border-radius;
 
-  &:hover {
-    background-color: $primary-navy;
-    border-color: $primary-navy;
-    color: $white;
+  &:hover, &:focus, &:active {
+    background-color: $primary-red !important;
+    border-color: $primary-red !important;
+    color: $white !important;
+    box-shadow: 0 4px 14px rgba(193, 18, 31, 0.25);
+  }
+}
+
+.btn-outline-secondary {
+  &:hover, &:focus, &:active {
+    background-color: $primary-navy !important;
+    border-color: $primary-navy !important;
+    color: $white !important;
+  }
+}
+
+.btn-light {
+  &:hover, &:focus, &:active {
+    background-color: $white !important;
+    color: $primary-red !important;
+    border-color: $white !important;
   }
 }
 
@@ -141,8 +159,17 @@ section {
   color: $white;
 }
 
+.bg-red {
+  background-color: $primary-red;
+  color: $white;
+}
+
 .text-navy {
   color: $primary-navy;
+}
+
+.text-red {
+  color: $primary-red;
 }
 
 .shadow-custom {
